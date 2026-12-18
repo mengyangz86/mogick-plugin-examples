@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "modelica-model-review-mogick",
+  "version": "1.0.0",
+  "displayName": "Modelica 建模规范检查（Mogick）",
+  "description": "静态检查 Modelica 声明、单位、接口和文档。",
+  "skills": [
+    "./skills/modelica-model-review"
+  ]
+}

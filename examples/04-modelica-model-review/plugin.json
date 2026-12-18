@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "modelica-model-review",
+  "version": "1.0.0",
+  "description": "静态检查 Modelica 声明、单位、接口和文档。"
+}

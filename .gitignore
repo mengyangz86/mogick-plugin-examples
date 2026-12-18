@@ -1,0 +1,5 @@
+/dist/
+/marketplace/plugins/
+/examples/*/bin/
+.task/
+__pycache__/

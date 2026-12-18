@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "material-query-mogick",
+  "version": "1.0.0",
+  "displayName": "工程材料参数查询（Mogick）",
+  "description": "通过 HTTP 查询材料状态、密度和弹性模量。",
+  "mcp": "./mcp.json"
+}

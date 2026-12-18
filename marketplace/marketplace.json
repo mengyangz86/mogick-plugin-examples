@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "mogick.marketplace.v1",
+  "name": "simulation-lab",
+  "owner": {
+    "name": "Mogick 示例"
+  },
+  "plugins": [
+    {
+      "name": "engineering-expert",
+      "source": "./plugins/engineering-expert",
+      "description": "分析 Julia 算法的数值精度、复杂度、运行时间和内存分配，提供可复现的优化方案。"
+    },
+    {
+      "name": "material-query",
+      "source": "./plugins/material-query",
+      "description": "通过 HTTP 查询材料状态、密度和弹性模量。"
+    },
+    {
+      "name": "simulation-data-analyzer",
+      "source": "./plugins/simulation-data-analyzer",
+      "description": "通过本地程序计算 CSV 变量统计量、极值与区间数据。"
+    },
+    {
+      "name": "modelica-model-review",
+      "source": "./plugins/modelica-model-review",
+      "description": "静态检查 Modelica 声明、单位、接口和文档。"
+    },
+    {
+      "name": "simulation-report",
+      "source": "./plugins/simulation-report",
+      "description": "按统一指标比较两组仿真响应，生成可复核的对比报告。"
+    },
+    {
+      "name": "modelica-model-review-mogick",
+      "source": "./plugins/modelica-model-review-mogick",
+      "description": "静态检查 Modelica 声明、单位、接口和文档。"
+    },
+    {
+      "name": "simulation-data-analyzer-mogick",
+      "source": "./plugins/simulation-data-analyzer-mogick",
+      "description": "通过本地程序计算 CSV 变量统计量、极值与区间数据。"
+    },
+    {
+      "name": "material-query-mogick",
+      "source": "./plugins/material-query-mogick",
+      "description": "通过 HTTP 查询材料状态、密度和弹性模量。"
+    }
+  ]
+}

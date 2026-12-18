@@ -1,0 +1,25 @@
+version: '3'
+tasks:
+  test:unit:
+    cmds: ['go test ./...']
+  build:
+    platforms: [windows/amd64]
+    cmds:
+      - go build -trimpath -o dist/material-server.exe ./servers/material-server
+      - go build -trimpath -o examples/03-simulation-data-analyzer/bin/simulation-analyzer.exe ./servers/sim-server
+      - go build -trimpath -o examples/07-simulation-data-analyzer-mogick/bin/simulation-analyzer.exe ./servers/sim-server
+      - go build -trimpath -o examples/05-simulation-report/bin/simulation-analyzer.exe ./servers/sim-server
+  package:
+    cmds:
+      - task: test:unit
+      - task: build
+      - python scripts/package.py
+  serve:
+    cmds: ['go run ./servers/material-server']
+  fmt:
+    cmds: ['go fmt ./...']
+  lint:
+    cmds: ['go vet ./...']
+  check:
+    cmds: ['python scripts/check.py']
+    timeout: 60s

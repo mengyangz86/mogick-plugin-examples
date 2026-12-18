@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "simulation-data-analyzer",
+  "version": "1.0.0",
+  "description": "通过本地程序计算 CSV 变量统计量、极值与区间数据。"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "simulation-data-analyzer-mogick",
+  "version": "1.0.0",
+  "displayName": "仿真数据分析工具（Mogick）",
+  "description": "通过本地程序计算 CSV 变量统计量、极值与区间数据。",
+  "mcp": "./mcp.json"
+}

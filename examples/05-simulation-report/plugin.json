@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "simulation-report",
+  "version": "1.0.0",
+  "description": "按统一指标比较两组仿真响应，生成可复核的对比报告。"
+}

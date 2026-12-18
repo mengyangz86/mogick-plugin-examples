@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "engineering-expert",
+  "version": "1.1.0",
+  "displayName": "算法性能优化专家",
+  "description": "分析 Julia 算法的数值精度、复杂度、运行时间和内存分配，提供可复现的优化方案。",
+  "kind": "expert",
+  "expertType": "agent",
+  "agents": [
+    "./agents/algorithm-performance-optimization.md"
+  ],
+  "agentName": "algorithm-performance-optimization",
+  "skills": [
+    "./skills/julia-algorithm-optimization"
+  ]
+}
