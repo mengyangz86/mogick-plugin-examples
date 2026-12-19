@@ -1,5 +1,7 @@
 # Mogick 插件示例仓库
 
+**直接安装**　打开 [GitHub Releases](https://github.com/mengyangz86/mogick-plugin-examples/releases/latest)，下载 `mogick-examples-windows-x64.zip` 或单个插件包，参阅[安装说明](RELEASE.md)。无需安装 Go、Python 或 Task。工程材料查询需另行启动完整包中的材料服务。
+
 **从零开发**　进入 [tutorials 教学工程](tutorials/README.md)，按开发指南逐步创建插件。
 
 **查看业务示例**　下表列出 `examples/` 下的八个插件。
@@ -85,3 +87,7 @@ task check
 - 材料服务使用仓库内的两条静态记录。运行 `./dist/material-server.exe` 后，仅接受本机 `127.0.0.1:18765/mcp` 连接。按 Ctrl+C 停止。无本地依赖指使用方仅需访问服务，不代表无需服务端。
 - 第 03、05 和 07 个插件分别包含同一程序的独立副本。默认模式提供变量分析，`compare` 模式只提供响应对比。程序只读取自身包内 `examples/` 目录中不超过 8 MiB 的普通 CSV 文件，首列为严格递增的秒数 `time`。导入自有数据时先复制到源码包的该目录，重新打包并更新安装。分享前移除业务数据。
 - 旧版示例市场使用其他名称。升级时先核对安装标识，需要时单独卸载旧副本，再登记新目录。
+
+## 发布示例版本
+
+在干净的 Windows x64 工作目录运行 `task release`，检查 `dist/release/` 内的九个 ZIP 和校验和。维护者确认后，在已推送的提交上创建并推送新的版本标签（如 `v1.0.1`）。GitHub Actions 重新构建并验证，附件全部上传成功后公开 Release。请勿重复使用已发布标签。

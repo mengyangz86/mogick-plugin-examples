@@ -8,7 +8,9 @@ Mogick 按约定扫描 `skills/` 下的技能目录。 两种格式使用相同�
 
 ## 安装
 
-在示例仓库根目录执行以下命令，核对来源和权限后确认。
+使用预构建包时，请从 [Releases](https://github.com/mengyangz86/mogick-plugin-examples/releases/latest) 下载 `modelica-model-review.zip`，解压后在包含 `plugin.json` 的目录运行 `mogick plugin install --path .`。
+
+从源码安装时，在示例仓库根目录执行以下命令，核对来源和权限后确认。
 
 ```powershell
 mogick plugin install --path ./examples/04-modelica-model-review

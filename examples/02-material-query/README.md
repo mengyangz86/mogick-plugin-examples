@@ -8,7 +8,9 @@ Mogick 读取包根目录的 `mcp.json`。 两种格式使用相同的验收数�
 
 ## 安装
 
-在示例仓库根目录执行以下命令，核对来源和权限后确认。
+使用预构建包时，请从 [Releases](https://github.com/mengyangz86/mogick-plugin-examples/releases/latest) 下载 `material-query.zip`，解压后在包含 `plugin.json` 的目录运行 `mogick plugin install --path .`。使用默认地址时，需从完整市场包中启动材料服务。
+
+从源码安装时，在示例仓库根目录执行以下命令，核对来源和权限后确认。
 
 ```powershell
 mogick plugin install --path ./examples/02-material-query

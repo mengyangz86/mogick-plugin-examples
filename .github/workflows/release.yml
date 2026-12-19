@@ -1,0 +1,33 @@
+name: 发布插件示例
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 安装 Task
+        run: go install github.com/go-task/task/v3/cmd/task@v3.44.1
+      - run: task release
+      - name: 上传全部附件后公开版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = (Get-ChildItem dist/release -File).FullName
+          gh release create "$tag" --verify-tag --draft --title "Mogick 插件示例 $tag" --notes-file RELEASE.md @assets
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release edit "$tag" --draft=false

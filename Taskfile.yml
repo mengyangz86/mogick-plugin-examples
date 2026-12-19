@@ -23,3 +23,11 @@ tasks:
   check:
     cmds: ['python scripts/check.py']
     timeout: 60s
+  release:
+    desc: 构建并验证 GitHub Releases 附件（请使用干净的工作目录）
+    platforms: [windows/amd64]
+    cmds:
+      - task: lint
+      - task: package
+      - task: check
+      - python scripts/release.py
