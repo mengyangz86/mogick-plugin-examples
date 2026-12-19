@@ -1,6 +1,6 @@
 # Mogick 插件示例仓库
 
-**直接安装**　打开 [GitHub Releases](https://github.com/mengyangz86/mogick-plugin-examples/releases/latest)，下载 `mogick-examples-windows-x64.zip` 或单个插件包，参阅[安装说明](RELEASE.md)。无需安装 Go、Python 或 Task。工程材料查询需另行启动完整包中的材料服务。
+**直接安装**　打开 [GitHub Releases](https://github.com/mengyangz86/mogick-plugin-examples/releases/latest)，下载 `mogick-examples-windows-x64.zip` 或单个插件包，参阅[安装说明](RELEASE.md)。无需安装 Go、Python 或 Task。开源仓库分析需联网访问 DeepWiki。
 
 **从零开发**　进入 [tutorials 教学工程](tutorials/README.md)，按开发指南逐步创建插件。
 
@@ -16,9 +16,9 @@
 | 技能 | [Modelica 建模规范检查](examples/04-modelica-model-review/README.md) | `agent-plugin` | — |
 | 技能 | [Modelica 建模规范检查](examples/06-modelica-model-review-mogick/README.md) | `mogick-plugin` | — |
 | MCP | [仿真数据分析工具](examples/03-simulation-data-analyzer/README.md) | `agent-plugin` | stdio |
-| MCP | [工程材料参数查询](examples/02-material-query/README.md) | `agent-plugin` | HTTP |
+| MCP | [开源仓库分析](examples/02-deepwiki/README.md) | `agent-plugin` | HTTP |
 | MCP | [仿真数据分析工具](examples/07-simulation-data-analyzer-mogick/README.md) | `mogick-plugin` | stdio |
-| MCP | [工程材料参数查询](examples/08-material-query-mogick/README.md) | `mogick-plugin` | HTTP |
+| MCP | [开源仓库分析](examples/08-deepwiki-mogick/README.md) | `mogick-plugin` | HTTP |
 | 组合插件 | [仿真结果对比与报告生成](examples/05-simulation-report/README.md) | `agent-plugin` | stdio |
 
 ## 从源码开始
@@ -44,7 +44,7 @@ mogick plugin list
 
 ### 构建完整示例与本地市场
 
-源码仓库不包含编译后的程序、插件 ZIP 和生成的市场插件目录。使用 03、05、07 或本地市场前，请先按下方“构建与自检”完成构建。02 和 08 需要可访问的 HTTP 服务，使用配套演示服务时请在构建后另开终端运行 `./dist/material-server.exe`。
+源码仓库不包含编译后的程序、插件 ZIP 和生成的市场插件目录。使用 03、05、07 或本地市场前，请先按下方“构建与自检”完成构建。02 和 08 使用公开的 DeepWiki 远程服务，只发送公开信息。
 
 ## 目录与安装标识
 
@@ -52,9 +52,9 @@ mogick plugin list
 - `examples/04-modelica-model-review/` 对应 `modelica-model-review@simulation-lab`
 - `examples/06-modelica-model-review-mogick/` 对应 `modelica-model-review-mogick@simulation-lab`
 - `examples/03-simulation-data-analyzer/` 对应 `simulation-data-analyzer@simulation-lab`
-- `examples/02-material-query/` 对应 `material-query@simulation-lab`
+- `examples/02-deepwiki/` 对应 `deepwiki@simulation-lab`
 - `examples/07-simulation-data-analyzer-mogick/` 对应 `simulation-data-analyzer-mogick@simulation-lab`
-- `examples/08-material-query-mogick/` 对应 `material-query-mogick@simulation-lab`
+- `examples/08-deepwiki-mogick/` 对应 `deepwiki-mogick@simulation-lab`
 - `examples/05-simulation-report/` 对应 `simulation-report@simulation-lab`
 
 ## 从本地市场安装与验证
@@ -84,10 +84,10 @@ task check
 ## 文件与服务
 
 - `examples/` 为可编辑源码，`marketplace/` 为本地安装来源，`dist/` 包含 ZIP、校验和与独立材料服务。
-- 材料服务使用仓库内的两条静态记录。运行 `./dist/material-server.exe` 后，仅接受本机 `127.0.0.1:18765/mcp` 连接。按 Ctrl+C 停止。无本地依赖指使用方仅需访问服务，不代表无需服务端。
+- 独立开发参考（不随发布包交付）中的材料服务使用仓库内的两条静态记录。运行 `./dist/material-server.exe` 后，仅接受本机 `127.0.0.1:18765/mcp` 连接。按 Ctrl+C 停止。无本地依赖指使用方仅需访问服务，不代表无需服务端。
 - 第 03、05 和 07 个插件分别包含同一程序的独立副本。默认模式提供变量分析，`compare` 模式只提供响应对比。程序只读取自身包内 `examples/` 目录中不超过 8 MiB 的普通 CSV 文件，首列为严格递增的秒数 `time`。导入自有数据时先复制到源码包的该目录，重新打包并更新安装。分享前移除业务数据。
 - 旧版示例市场使用其他名称。升级时先核对安装标识，需要时单独卸载旧副本，再登记新目录。
 
 ## 发布示例版本
 
-在干净的 Windows x64 工作目录运行 `task release`，检查 `dist/release/` 内的九个 ZIP 和校验和。维护者确认后，在已推送的提交上创建并推送新的版本标签（如 `v1.0.1`）。GitHub Actions 重新构建并验证，附件全部上传成功后公开 Release。请勿重复使用已发布标签。
+在干净的 Windows x64 工作目录运行 `task release`，检查 `dist/release/` 内的九个 ZIP 和校验和。维护者确认后，在已推送的提交上创建并推送新的版本标签（如 `v1.2.0`）。GitHub Actions 重新构建并验证，附件全部上传成功后公开 Release。请勿重复使用已发布标签。

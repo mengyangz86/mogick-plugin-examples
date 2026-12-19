@@ -16,7 +16,6 @@ bundle = output / "mogick-examples-windows-x64.zip"
 with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as market:
     market.write(root / "RELEASE.md", "README.md")
     market.write(catalog, "marketplace/marketplace.json")
-    market.write(dist / "material-server.exe", "dist/material-server.exe")
     for plugin in plugins:
         name = plugin["name"]
         archive = output / f"{name}.zip"

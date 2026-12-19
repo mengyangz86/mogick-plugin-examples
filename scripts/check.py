@@ -16,7 +16,7 @@ for line in (dist / "SHA256SUMS.txt").read_text().splitlines():
     digest, name = line.split()
     assert hashlib.sha256((dist / name).read_bytes()).hexdigest() == digest
 # 两种包格式必须引用相同的示例资源，独立的安装标识便于切换验证。
-for original in ("material-query", "simulation-data-analyzer", "modelica-model-review"):
+for original in ("deepwiki", "simulation-data-analyzer", "modelica-model-review"):
     with zipfile.ZipFile(dist / (original+".zip")) as a, zipfile.ZipFile(dist / (original+"-mogick.zip")) as b:
         assert "$schema" in json.loads(a.read("plugin.json"))
         manifest = json.loads(b.read("plugin.json"))
@@ -102,6 +102,12 @@ for mode in ["simulation-data-analyzer", "simulation-data-analyzer-mogick", "sim
                     proc.wait()
     print(mode, "stdio OK")
 
+# 离线校验两种远程配置，网络可用性由独立的在线检查验证。
+for package in ("deepwiki", "deepwiki-mogick"):
+    with zipfile.ZipFile(dist / (package + ".zip")) as z:
+        assert json.loads(z.read("mcp.json"))["mcpServers"][package] == {
+            "type": "streamable-http", "url": "https://mcp.deepwiki.com/mcp"}
+
 mode = "materials"
 url = "http://127.0.0.1:18765/mcp"
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -120,10 +126,7 @@ with subprocess.Popen([dist / "material-server.exe"]) as proc:
             if proc.poll() is not None:
                 raise RuntimeError("服务启动失败，请检查端口")
             try:
-                for package in ("material-query", "material-query-mogick"):
-                    with zipfile.ZipFile(dist / (package + ".zip")) as z:
-                        assert json.loads(z.read("mcp.json"))["mcpServers"][package]["url"] == url
-                    exercise(http)
+                exercise(http)
                 break
             except urllib.error.HTTPError:
                 raise

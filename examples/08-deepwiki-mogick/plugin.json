@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "deepwiki-mogick",
+  "version": "1.0.0",
+  "displayName": "开源仓库分析（Mogick）",
+  "description": "通过 DeepWiki 查询公开代码仓库的文档目录和模块说明。",
+  "mcp": "./mcp.json"
+}

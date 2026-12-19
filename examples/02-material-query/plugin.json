@@ -1,6 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "material-query",
-  "version": "1.0.0",
-  "description": "通过 HTTP 查询材料状态、密度和弹性模量。"
-}

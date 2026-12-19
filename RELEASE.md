@@ -4,7 +4,7 @@
 
 ### 完整示例市场（Windows x64）
 
-下载并解压 **mogick-examples-windows-x64.zip**。保留解压目录，在包含 `marketplace` 和 `dist` 的目录打开 PowerShell。以下命令登记本地市场、列出插件，并安装 Modelica 规范检查技能。
+下载并解压 **mogick-examples-windows-x64.zip**。保留解压目录，在包含 `marketplace` 和 `README.md` 的目录打开 PowerShell。以下命令登记本地市场、列出插件，并安装 Modelica 规范检查技能。
 
 ```powershell
 mogick plugin marketplace add ./marketplace
@@ -23,10 +23,10 @@ mogick plugin list
 |---|---|---|
 | 算法性能优化专家 | `engineering-expert` | 在 Mogick App 中选择专家，TUI 不支持 |
 | Modelica 规范检查 | `modelica-model-review`、`modelica-model-review-mogick` | 无需编译 |
-| 工程材料参数查询 | `material-query`、`material-query-mogick` | 另行启动 HTTP 服务 |
+| 开源仓库分析 | `deepwiki`、`deepwiki-mogick` | 联网访问 DeepWiki，免 API Key |
 | 仿真数据分析 | `simulation-data-analyzer`、`simulation-data-analyzer-mogick` | Windows x64，已包含 EXE |
 | 仿真对比报告 | `simulation-report` | Windows x64，已包含 EXE |
 
-工程材料查询的独立插件只含连接配置和说明。使用默认地址时，请下载完整示例市场，在解压目录另开 PowerShell 运行 `./dist/material-server.exe`，保持窗口打开。请求查询 6061-T6 的密度，核对工具返回的演示值 2700 kg/m³。按 Ctrl+C 停止服务。
+02 和 08 使用第三方服务，仅发送公开信息。请在新会话中请求调用 `read_wiki_structure` 查询 `JuliaLang/julia` 的文档目录。旧版工程材料查询可在 [v1.0.0](https://github.com/mengyangz86/mogick-plugin-examples/releases/tag/v1.0.0) 下载。已有用户可选择新的本地市场目录，按需安装新插件。
 
 可在解压前运行 `Get-FileHash ./mogick-examples-windows-x64.zip -Algorithm SHA256`，与同一版本的 `SHA256SUMS.txt` 对照。单独下载时请替换文件名。
