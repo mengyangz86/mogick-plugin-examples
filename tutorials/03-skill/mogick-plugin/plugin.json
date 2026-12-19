@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "my-skill-plugin",
+  "version": "1.0.0",
+  "displayName": "文本去重",
+  "description": "按原顺序去重。",
+  "skills": [
+    "./skills/clean-lines"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mogick.marketplace.v1",
+  "name": "team-local",
+  "owner": {
+    "name": "开发团队"
+  },
+  "plugins": [
+    {
+      "name": "my-first-plugin",
+      "source": "./plugins/my-first-plugin",
+      "description": "将文本按行编号。"
+    }
+  ]
+}

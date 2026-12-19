@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "my-combo-plugin",
+  "version": "1.0.0",
+  "description": "检查文本是否超过十个码点。"
+}

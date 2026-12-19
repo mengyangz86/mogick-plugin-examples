@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "my-stdio-plugin",
+  "version": "1.0.0",
+  "displayName": "文本计数",
+  "description": "计算文本的 Unicode 码点数。",
+  "mcp": "./mcp.json"
+}

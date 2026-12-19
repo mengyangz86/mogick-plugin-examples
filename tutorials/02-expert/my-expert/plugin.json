@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "my-expert",
+  "version": "1.0.0",
+  "displayName": "文本审阅专家",
+  "description": "根据指定目标审阅文本。",
+  "kind": "expert",
+  "expertType": "agent",
+  "agents": [
+    "./agents/text-reviewer.md"
+  ],
+  "agentName": "text-reviewer"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "mogick.plugin.v2",
+  "name": "my-combo-plugin",
+  "version": "1.0.0",
+  "displayName": "文本长度检查",
+  "description": "检查文本是否超过十个码点。",
+  "mcp": "./mcp.json",
+  "skills": [
+    "./skills/check-length"
+  ]
+}
